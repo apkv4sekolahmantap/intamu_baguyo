@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="description" content="Buku Tamu Cerdas SDN 047 — pencatatan kunjungan tamu digital dan direktori GTK sekolah.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233AB09E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10 12 5 2 10l10 5 10-5ZM6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="dns-prefetch" href="https://drive.google.com">
+  <script src="js/config.js"></script>
+  <script>
+    /* Mulai mengunduh data publik SEKARANG (sebelum CSS/JS selesai dimuat) → tumpang tindih dengan pemuatan berkas */
+    (function(){try{var c=JSON.parse(localStorage.getItem('bt_boot')||'null'),u=CONFIG.GAS_URL;
+      if(u&&u.indexOf('ISI_DENGAN')<0)window.__bootP=fetch(u+'?action=boot'+(c&&c.v?'&v='+encodeURIComponent(c.v):''),{credentials:'omit'}).then(function(r){return r.json()}).catch(function(){return null});}catch(e){}})();
+  </script>
+  <title>Buku Tamu Cerdas SDN 047</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    /* Terapkan tema SEBELUM halaman tergambar → tanpa kedipan */
+    (function(){try{var t=localStorage.getItem('bt_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mode="public">
+
+<!-- ═══ Sprite ikon (Lucide outline, 1.75px) ═══ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5ZM6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></symbol>
+    <symbol id="i-idcard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4M5.5 16.5c.5-1 1.5-1.5 2.5-1.5s2 .5 2.5 1.5"/></symbol>
+    <symbol id="i-images" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-usersearch" viewBox="0 0 24 24"><circle cx="10" cy="8" r="5"/><path d="M2 21a8 8 0 0 1 10.434-7.62"/><circle cx="18" cy="18" r="3"/><path d="m22 22-1.9-1.9"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-checkc" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61M2 2l20 20"/></symbol>
+    <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17M16 7h6v6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M3 21v-5h5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3ZM12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-pencil-l" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+  </defs>
+</svg>
+
+<!-- ═══════════════ SHELL PUBLIK ═══════════════ -->
+<div id="pubShell">
+  <header class="pub-nav">
+    <div class="pub-nav-in">
+      <button class="icon-btn menu" data-act="drawer" aria-label="Buka menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <button class="brand" data-go="beranda" aria-label="Beranda">
+        <span class="brand-ic"><svg class="ic"><use href="#i-cap"/></svg></span><span data-bind="namaSekolah">SDN 047</span>
+      </button>
+      <nav class="pub-links" aria-label="Menu utama">
+        <button data-go="beranda">Beranda</button>
+        <button data-go="bukutamu">Buku Tamu</button>
+        <button data-go="organisasi">Organisasi</button>
+        <button data-go="galeri">Galeri</button>
+        <button data-go="tentang">Tentang</button>
+      </nav>
+      <div class="grow"></div>
+      <button class="btn btn-ghost" data-act="theme" aria-label="Ganti tema"><svg class="ic" data-theme-ic><use href="#i-sun"/></svg><span class="hide-sm" data-theme-label>Mode Terang</span></button>
+      <button class="btn btn-ghost" data-go="login">Login Petugas</button>
+    </div>
+  </header>
+
+  <div class="ov" id="ov" data-act="drawer-close"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu navigasi">
+    <div class="drawer-h"><span data-bind="namaSekolah">SDN 047</span><button class="icon-btn sm" data-act="drawer-close" aria-label="Tutup menu"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <nav class="dnav">
+      <button data-go="beranda"><svg class="ic"><use href="#i-home"/></svg>Beranda</button>
+      <button data-go="organisasi"><svg class="ic"><use href="#i-users"/></svg>Jajaran Organisasi &amp; GTK</button>
+      <button data-go="galeri"><svg class="ic"><use href="#i-images"/></svg>Galeri</button>
+      <button data-go="bukutamu"><svg class="ic"><use href="#i-pencil-l"/></svg>Pengisian Buku Tamu</button>
+      <button data-go="tentang"><svg class="ic"><use href="#i-info"/></svg>About</button>
+    </nav>
+    <div class="grow"></div>
+    <button class="btn btn-block" data-go="login"><svg class="ic"><use href="#i-lock"/></svg>Login Petugas</button>
+  </aside>
+
+  <main class="pub-main"><div class="container">
+
+    <!-- Beranda -->
+    <section class="view active" id="v-beranda">
+      <div class="card hero hero-full">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Portal Buku Tamu Digital Resmi</span>
+            <h1>Selamat Datang di <em data-bind="namaSekolah">SDN 047</em></h1>
+            <p class="sub">Isi data kunjungan Anda dengan cepat, tertib, dan transparan.</p>
+            <div class="row wrap">
+              <button class="btn btn-pri btn-lg" data-go="bukutamu">Isi Buku Tamu Sekarang <svg class="ic"><use href="#i-arrow-r"/></svg></button>
+              <button class="btn btn-lg" data-go="organisasi"><svg class="ic"><use href="#i-users"/></svg>Lihat Jajaran Organisasi dan GTK</button>
+              <button class="btn btn-lg" data-go="galeri">Lihat Galeri Kegiatan</button>
+            </div>
+            <div class="hero-facts">
+              <div><span class="i"><svg class="ic"><use href="#i-zap"/></svg></span><div><b>&lt; 1 menit</b><span>Pengisian cepat</span></div></div>
+              <div><span class="i"><svg class="ic"><use href="#i-shield"/></svg></span><div><b>Terdata rapi</b><span>Arsip &amp; akreditasi</span></div></div>
+              <div><span class="i"><svg class="ic"><use href="#i-users"/></svg></span><div><b id="heroGtkN">–</b><span>GTK siap menerima Anda</span></div></div>
+            </div>
+          </div>
+          <aside class="hero-steps" aria-label="Alur singkat">
+            <h3>Alur Kunjungan</h3>
+            <div class="hs"><span class="n">1</span><div><b>Isi data diri</b><p>Nama, asal instansi, dan nomor kontak aktif.</p></div></div>
+            <div class="hs"><span class="n">2</span><div><b>Pilih GTK yang dituju</b><p>Cari nama atau jabatan dari direktori sekolah.</p></div></div>
+            <div class="hs"><span class="n">3</span><div><b>Kirim &amp; tunggu konfirmasi</b><p>Petugas piket akan menerima kunjungan Anda.</p></div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buku tamu -->
+    <section class="view" id="v-bukutamu">
+      <div class="form-grid">
+        <form class="card form-card" id="tamuForm" novalidate autocomplete="off">
+          <span class="eyebrow">Langkah 01/01 · Penginputan Data Kunjungan</span>
+          <h1>Formulir Buku Tamu Digital</h1>
+          <p class="sub">Lengkapi informasi kunjungan Anda dengan benar untuk mempercepat proses pelayanan.</p>
+          <div class="fgrid">
+            <div class="field"><label for="f_nama">Nama Lengkap <span class="req">*</span></label><input class="inp" id="f_nama" name="nama" maxlength="100" autocomplete="name" required><div class="ferr" data-err="nama"></div></div>
+            <div class="field"><label for="f_ident">NIP / Nomor Identitas (opsional)</label><input class="inp" id="f_ident" name="identitas" maxlength="40" inputmode="numeric"></div>
+            <div class="field"><label for="f_instansi">Pekerjaan / Asal Instansi <span class="req">*</span></label><input class="inp" id="f_instansi" name="instansi" maxlength="120" required><div class="ferr" data-err="instansi"></div></div>
+            <div class="field"><label for="f_hp">No. HP / WhatsApp <span class="req">*</span></label><input class="inp" id="f_hp" name="hp" type="tel" inputmode="tel" placeholder="0812xxxxxxxx" maxlength="18" autocomplete="tel" required><div class="ferr" data-err="hp"></div></div>
+            <div class="field"><label for="f_tgl">Tanggal Kunjungan <span class="req">*</span></label><input class="inp" id="f_tgl" name="tanggal" type="date" required><div class="ferr" data-err="tanggal"></div></div>
+            <div class="field"><label for="f_jam">Jam Datang <span class="req">*</span></label><input class="inp" id="f_jam" name="jam" type="time" required><div class="ferr" data-err="jam"></div></div>
+            <div class="field full"><span class="lbl">Kategori Tamu <span class="req">*</span></span><div class="chips" id="f_kategori" role="radiogroup" aria-label="Kategori tamu"></div></div>
+            <div class="field full" id="tujuanField"><span class="lbl">Tujuan Kunjungan <span class="req">*</span></span>
+              <div class="sel" id="tujuanSel">
+                <button type="button" class="sel-btn" id="tujuanBtn" aria-haspopup="listbox" aria-expanded="false"></button>
+                <div class="sel-pop" id="tujuanPop" hidden>
+                  <input class="inp sel-q" id="tujuanQ" placeholder="Cari nama atau jabatan…" autocomplete="off">
+                  <div class="sel-list" id="tujuanList" role="listbox"></div>
+                </div>
+              </div>
+              <div class="ferr" data-err="tujuan"></div>
+            </div>
+            <div class="field full"><label for="f_detail">Detail Tujuan</label><textarea class="inp" id="f_detail" name="detail" maxlength="500" placeholder="Jelaskan keperluan Anda secara singkat…"></textarea>
+              <div class="chips" id="quickChips" style="margin-top:4px"></div></div>
+          </div>
+          <input class="hp" type="text" name="website" id="f_hp2" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-actions">
+            <button type="button" class="btn" data-act="form-reset">Reset Formulir</button>
+            <button type="submit" class="btn btn-pri" id="btnSimpan">Simpan Data Tamu <svg class="ic"><use href="#i-arrow-r"/></svg></button>
+          </div>
+        </form>
+        <aside class="card status-card" id="statusBox" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- Jajaran Organisasi & GTK -->
+    <section class="view" id="v-organisasi">
+      <span class="eyebrow">Struktur Organisasi Sekolah</span>
+      <h1 style="font-size:clamp(28px,4vw,42px);margin:8px 0">Jajaran Organisasi &amp; <span class="acc">GTK</span></h1>
+      <p class="sub" style="max-width:720px">Kenali pimpinan sekolah, Komite Sekolah, staf tata usaha, serta guru kelas dan guru bidang studi beserta tugas pokok dan fungsinya.</p>
+      <div class="org-tools"><div class="chips" id="orgChips"></div>
+        <div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input class="inp" id="org_q" placeholder="Cari nama atau jabatan…" aria-label="Cari GTK"></div></div>
+      <div id="orgBody"></div>
+      <div class="row wrap mt2"><button class="btn btn-pri btn-lg" data-go="bukutamu">Isi Buku Tamu Sekarang <svg class="ic"><use href="#i-arrow-r"/></svg></button></div>
+    </section>
+
+    <!-- Galeri -->
+    <section class="view" id="v-galeri">
+      <span class="eyebrow">Dokumentasi Sekolah</span>
+      <h1 style="font-size:clamp(28px,4vw,40px);margin:8px 0">Galeri Dokumentasi &amp; <span class="acc">Kegiatan</span></h1>
+      <p class="sub" style="max-width:680px">Rekam jejak visual agenda akademik, upacara bendera, kunjungan dinas, dan aktivitas ekstrakurikuler di lingkungan sekolah.</p>
+      <div class="chips mt2" id="galFilter"></div>
+      <div class="gal-grid" id="galGrid"></div>
+    </section>
+
+    <!-- Tentang -->
+    <section class="view" id="v-tentang">
+      <div class="card hero" style="padding:44px 40px">
+        <span class="eyebrow">Tentang Aplikasi</span>
+        <h1 style="font-size:clamp(28px,4vw,40px)">Tentang Buku Tamu Cerdas <em data-bind="namaSekolah">SDN 047</em></h1>
+        <p class="sub" style="max-width:760px">Portal layanan publik digital resmi yang menggantikan pencatatan tamu berbasis kertas. Registrasi kunjungan menjadi cepat, tertib, transparan, dan terhubung langsung dengan jajaran Guru dan Tenaga Kependidikan (GTK) sekolah.</p>
+        <div class="row wrap"><button class="btn btn-pri" data-go="bukutamu">Isi Buku Tamu Sekarang <svg class="ic"><use href="#i-arrow-r"/></svg></button></div>
+      </div>
+      <div class="about-grid">
+        <div class="card sm feat"><div class="i"><svg class="ic lg"><use href="#i-zap"/></svg></div><div><b>Cepat &amp; Tanpa Antre</b><span class="sub">Pencatatan data kunjungan selesai dalam hitungan detik dari perangkat Anda.</span></div></div>
+        <div class="card sm feat"><div class="i"><svg class="ic lg"><use href="#i-shield"/></svg></div><div><b>Terdata &amp; Akuntabel</b><span class="sub">Setiap kunjungan tercatat rapi untuk kebutuhan arsip dan akreditasi sekolah.</span></div></div>
+      </div>
+      <div class="sec"><span class="eyebrow">Panduan Singkat</span><h2>Cara Mengisi Buku Tamu</h2>
+        <div class="steps">
+          <div class="card sm step"><div class="n">01</div><h4>Isi Data Diri &amp; Keperluan</h4><p class="sub">Masukkan nama lengkap, asal instansi atau status wali murid, nomor kontak aktif, serta keperluan Anda.</p></div>
+          <div class="card sm step"><div class="n">02</div><h4>Pilih GTK yang Dituju</h4><p class="sub">Cari dan pilih Kepala Sekolah, guru, atau staf Tata Usaha yang ingin Anda temui dari direktori GTK.</p></div>
+          <div class="card sm step"><div class="n">03</div><h4>Kirim &amp; Pantau Status</h4><p class="sub">Kirim formulir dan pantau status penerimaan hingga petugas piket mengonfirmasi kunjungan.</p></div>
+        </div>
+      </div>
+      <div class="card sec"><div class="qrbox">
+        <div class="qr" id="qrBox">QR code</div>
+        <div><span class="eyebrow">Akses Cepat Perangkat Seluler</span><h3 style="font-size:24px;margin:6px 0">Akses Buku Tamu Langsung dari Ponsel</h3>
+          <p class="sub">Pindai kode QR dengan kamera ponsel untuk membuka formulir buku tamu. Cetak dan pasang di pintu masuk atau meja piket.</p></div>
+      </div></div>
+    </section>
+
+    <!-- Login -->
+    <section class="view" id="v-login">
+      <div class="login-wrap"><form class="login-card" id="loginForm" novalidate>
+        <div class="brandc"><span class="brand-ic"><svg class="ic"><use href="#i-cap"/></svg></span><span><span data-bind="namaSekolah">SDN 047</span> · Buku Tamu Cerdas</span></div>
+        <h1>Login Petugas</h1>
+        <p class="sub" style="margin-bottom:22px">Masuk untuk mengelola kunjungan dan laporan harian.</p>
+        <div class="field"><label for="l_user">Username <span class="req">*</span></label><input class="inp" id="l_user" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+        <div class="field mt"><label for="l_pass">Password <span class="req">*</span></label>
+          <div class="pwwrap"><input class="inp" id="l_pass" type="password" autocomplete="current-password" required><button type="button" class="eye" data-act="eye" aria-label="Tampilkan password"><svg class="ic"><use href="#i-eye"/></svg></button></div></div>
+        <div class="err-box mt" id="loginErr" hidden></div>
+        <button class="btn btn-pri btn-block mt2" id="btnLogin" type="submit">Masuk</button>
+        <button class="btn btn-ghost btn-block mt" type="button" data-go="beranda"><svg class="ic"><use href="#i-arrow-l"/></svg>Kembali ke Beranda</button>
+      </form></div>
+    </section>
+
+  </div></main>
+
+  <footer class="pub-foot"><div class="container">
+    <div class="foot-cols">
+      <div><span class="eyebrow" data-bind="namaLengkap">Buku Tamu Cerdas</span><p class="muted" data-bind="alamat"></p></div>
+      <div><span class="eyebrow">Hubungi Kami</span><div class="muted">Contact Center</div><div class="big" data-bind="kontak">-</div><small>No. Pengaduan</small><div class="big" data-bind="pengaduan">-</div></div>
+      <div><span class="eyebrow">Media Sosial</span><div class="chips" id="socials"></div></div>
+    </div>
+    <div class="pub-foot-in"><span>© <span id="yr"></span> <span data-bind="namaLengkap">Buku Tamu Cerdas SDN 047</span>. Seluruh hak cipta dilindungi.</span>
+      <nav><button data-go="beranda">Beranda</button><button data-go="bukutamu">Buku Tamu</button><button data-go="organisasi">Organisasi</button><button data-go="galeri">Galeri</button><button data-go="tentang">Tentang</button></nav></div>
+  </div></footer>
+</div>
+
+<!-- ═══════════════ SHELL PANEL PETUGAS ═══════════════ -->
+<div id="panel">
+  <div class="sbov" id="sbov" data-act="side-close"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi panel">
+    <div class="sb-brand"><span class="brand-ic"><svg class="ic"><use href="#i-cap"/></svg></span><div><b data-bind="namaSekolah">SDN 047</b><small>Panel Petugas</small></div></div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="sb-foot"><button data-act="logout"><svg class="ic"><use href="#i-logout"/></svg>Keluar</button></div>
+  </aside>
+  <div class="panel-body">
+    <header class="topbar">
+      <button class="icon-btn menu" data-act="side-open" aria-label="Buka menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div><div class="crumb">Panel Petugas</div><h1 id="topTitle">Dashboard</h1></div>
+      <div class="grow"></div>
+      <button class="icon-btn" data-act="theme" aria-label="Ganti tema"><svg class="ic" data-theme-ic><use href="#i-sun"/></svg></button>
+      <button class="icon-btn" data-act="bell" aria-label="Tamu menunggu" id="bellBtn"><svg class="ic"><use href="#i-bell"/></svg><span class="badge-num" id="bellNum" hidden>0</span></button>
+      <button class="userchip" data-act="profile" aria-label="Profil saya"><span class="av" id="uAv">U</span><span class="nm" id="uNm">User</span><span class="pill role" id="uRole">Peran</span></button>
+    </header>
+    <main class="panel-main" id="panelMain">
+
+      <section class="view" id="v-dashboard">
+        <div class="stats" id="dashStats"></div>
+        <div class="dash-grid">
+          <div class="card" style="padding:0"><div class="card-h" style="padding:22px 24px 0"><div><h3>Tamu Hari Ini</h3><p class="sub">Pantau dan kelola status kunjungan secara langsung</p></div><span class="live">Diperbarui otomatis</span></div>
+            <div id="dashToday"></div></div>
+          <div class="card" id="dashChart"></div>
+        </div>
+      </section>
+
+      <section class="view" id="v-riwayat">
+        <div class="page-h"><div><h2>Riwayat Kunjungan</h2><p class="sub">Pantau, filter, dan ekspor seluruh catatan kunjungan tamu secara real-time.</p></div>
+          <div class="row wrap"><button class="btn" data-act="exp-xls"><svg class="ic" style="color:var(--pri)"><use href="#i-table"/></svg>Unduh Excel</button><button class="btn" data-act="exp-pdf"><svg class="ic" style="color:var(--err)"><use href="#i-file"/></svg>Unduh PDF</button></div></div>
+        <div class="card sm"><div class="filters">
+          <div class="field"><label for="r_q">Cari tamu / instansi</label><div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input class="inp" id="r_q" placeholder="Nama tamu, instansi, atau keperluan…"></div></div>
+          <div class="field"><label>Rentang tanggal</label><div class="daterange"><input class="inp" type="date" id="r_from" aria-label="Dari tanggal"><span class="muted">–</span><input class="inp" type="date" id="r_to" aria-label="Sampai tanggal"></div></div>
+          <div class="field"><label for="r_kat">Kategori</label><select class="inp" id="r_kat"></select></div>
+          <div class="field"><label for="r_tuj">Tujuan</label><select class="inp" id="r_tuj"></select></div>
+          <div class="btns"><button class="btn btn-ghost" data-act="r-reset">Reset</button><button class="btn btn-pri" data-act="r-apply"><svg class="ic"><use href="#i-filter"/></svg>Terapkan</button></div>
+        </div></div>
+        <div class="card mt" style="padding:0" id="riwayatBox"></div>
+      </section>
+
+      <section class="view" id="v-laporan">
+        <div class="card" style="margin-bottom:20px"><div class="page-h" style="margin:0"><div><span class="eyebrow">Rekapitulasi bulanan &amp; akreditasi</span><h2 style="margin-top:6px">Statistik Kunjungan Tamu</h2><p class="sub">Pantau tren kunjungan, kategori tamu, dan distribusi layanan GTK.</p></div>
+          <div class="row wrap"><select class="inp" id="rep_bln" style="width:auto" aria-label="Bulan"></select><select class="inp" id="rep_thn" style="width:auto" aria-label="Tahun"></select>
+            <button class="btn btn-pri" data-act="rep-pdf"><svg class="ic"><use href="#i-file"/></svg>Cetak Laporan PDF Bulanan</button>
+            <button class="btn" data-act="rep-xls"><svg class="ic"><use href="#i-download"/></svg>Unduh Excel</button></div></div></div>
+        <div id="repBody"></div>
+      </section>
+
+      <section class="view" id="v-gtk">
+        <div class="page-h"><div><h2>Kelola GTK</h2><p class="sub">Atur daftar Guru dan Tenaga Kependidikan yang tampil pada direktori publik.</p></div><button class="btn btn-pri" data-act="gtk-new"><svg class="ic"><use href="#i-plus"/></svg>Tambah GTK</button></div>
+        <div class="chips" id="gtkChips" style="margin-bottom:14px"></div>
+        <div class="card sm"><div class="filters" style="grid-template-columns:2fr 1fr 1fr;margin:0">
+          <div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input class="inp" id="g_q" placeholder="Cari nama atau jabatan…"></div>
+          <select class="inp" id="g_kel" aria-label="Kelompok"><option value="">Semua Kelompok</option><option>Pimpinan</option><option>Komite Sekolah</option><option>Tenaga Kependidikan</option><option>Guru Kelas</option><option>Guru Bidang Studi</option><option>Lainnya</option></select>
+          <select class="inp" id="g_st" aria-label="Status"><option value="">Semua Status</option><option value="Ya">Aktif</option><option value="Tidak">Nonaktif</option></select></div></div>
+        <div class="card mt" style="padding:0" id="gtkBox"></div>
+      </section>
+
+      <section class="view" id="v-gtkform">
+        <div class="page-h"><div><button class="btn btn-ghost btn-sm" data-act="gtk-back"><svg class="ic sm"><use href="#i-arrow-l"/></svg>Kembali</button><h2 id="gfTitle" style="margin-top:8px">Tambah GTK</h2></div></div>
+        <form id="gtkForm" novalidate autocomplete="off"><div class="gtk-form"><div>
+          <div class="card sect"><h3><svg class="ic"><use href="#i-user"/></svg>Data Diri</h3><p class="sub">Informasi identitas utama guru atau tenaga kependidikan</p>
+            <div class="fgrid">
+              <div class="field full"><label for="gf_nama">Nama Lengkap &amp; Gelar <span class="req">*</span></label><input class="inp" id="gf_nama" maxlength="120"><div class="ferr" data-err="gf_nama"></div></div>
+              <div class="field"><label for="gf_nip">NIP / NUPTK</label><input class="inp" id="gf_nip" maxlength="40" inputmode="numeric"></div>
+              <div class="field"><label for="gf_jab">Jabatan <span class="req">*</span></label><input class="inp" id="gf_jab" maxlength="80" list="jabList" placeholder="Mis. Kepala Sekolah, Guru Kelas VI"><div class="ferr" data-err="gf_jab"></div></div>
+              <div class="field"><label for="gf_kel">Kelompok <span class="req">*</span></label><select class="inp" id="gf_kel"><option>Pimpinan</option><option>Komite Sekolah</option><option>Tenaga Kependidikan</option><option selected>Guru Kelas</option><option>Guru Bidang Studi</option><option>Lainnya</option></select></div>
+              <div class="field"><label for="gf_unit">Unit / Kelas / Mata Pelajaran</label><input class="inp" id="gf_unit" list="unitList" maxlength="80" placeholder="Mis. Kelas VI A, PJOK, Tata Usaha"><datalist id="unitList"><option value="Jajaran Pimpinan"><option value="Komite Sekolah"><option value="Tata Usaha &amp; Administrasi"><option value="Bidang Kurikulum &amp; Pengajaran"><option value="Bidang Kesiswaan"><option value="Kelas I"><option value="Kelas II"><option value="Kelas III"><option value="Kelas IV"><option value="Kelas V"><option value="Kelas VI"><option value="PAI"><option value="PJOK"><option value="Bahasa Inggris"><option value="Seni Budaya"></datalist><datalist id="jabList"></datalist></div>
+              <div class="field"><label for="gf_hp">No. HP</label><input class="inp" id="gf_hp" type="tel" maxlength="20"></div>
+              <div class="field"><label for="gf_email">Email (notifikasi tamu, opsional)</label><input class="inp" id="gf_email" type="email" maxlength="80"></div>
+            </div></div>
+          <div class="card sect"><h3><svg class="ic"><use href="#i-file"/></svg>Tupoksi</h3><p class="sub">Ringkasan tugas pokok dan fungsi yang tampil pada kartu direktori</p>
+            <div class="field"><label for="gf_tp">Tugas Pokok &amp; Fungsi <span class="req">*</span></label><textarea class="inp" id="gf_tp" maxlength="160" style="min-height:96px"></textarea><div class="counter"><span id="gfCnt">0</span> / 160 karakter</div><div class="ferr" data-err="gf_tp"></div></div></div>
+          <div class="card sect"><h3><svg class="ic"><use href="#i-camera"/></svg>Foto</h3><p class="sub">Unggah foto resmi dengan latar rapi (rasio potret 4:5 disarankan)</p>
+            <div class="drop" id="gfDrop" tabindex="0" role="button" aria-label="Pilih foto"><div class="pv" id="gfPv" hidden></div><svg class="ic lg" id="gfDropIc"><use href="#i-upload"/></svg>
+              <p><b>Tarik &amp; lepas foto di sini</b>, atau klik untuk memilih</p><p class="fhelp">JPG, PNG, atau WebP. Otomatis diperkecil agar cepat dimuat.</p></div>
+            <input type="file" id="gfFile" accept="image/jpeg,image/png,image/webp" hidden></div>
+          <div class="card sect"><h3><svg class="ic"><use href="#i-sliders"/></svg>Tampilan</h3><p class="sub">Atur urutan dan visibilitas kartu pada halaman utama</p>
+            <div class="field" style="max-width:200px"><label for="gf_ur">Urutan Tampil</label><input class="inp" id="gf_ur" type="number" min="1" max="999"><span class="fhelp">Angka lebih kecil tampil lebih awal.</span></div>
+            <div class="tgl"><div><b>Tampilkan di Beranda</b><span class="d">Sertakan GTK ini pada direktori publik.</span></div><button type="button" class="switch" role="switch" id="gf_tampil" aria-checked="true" aria-label="Tampilkan di beranda"></button></div>
+            <div class="tgl"><div><b>Status Aktif</b><span class="d">GTK aktif dapat dipilih sebagai tujuan kunjungan.</span></div><button type="button" class="switch" role="switch" id="gf_aktif" aria-checked="true" aria-label="Status aktif"></button></div></div>
+          <div class="sticky-bar"><button type="button" class="btn" data-act="gtk-back">Batal</button><button type="submit" class="btn btn-pri">Simpan</button></div>
+        </div>
+        <aside class="card status-card"><span class="eyebrow">Pratinjau kartu beranda</span><div id="gfPrev" style="margin-top:12px"></div></aside></div></form>
+      </section>
+
+      <section class="view" id="v-galeriadm">
+        <div class="page-h"><div><h2>Kelola Galeri</h2><p class="sub">Kelola dokumentasi foto kegiatan sekolah untuk portal publik.</p></div><button class="btn btn-pri" data-act="gal-new"><svg class="ic"><use href="#i-plus"/></svg>Tambah Foto</button></div>
+        <div id="galAdm"></div>
+      </section>
+
+      <section class="view" id="v-pengguna">
+        <div class="page-h"><div><h2>Kelola Pengguna</h2><p class="sub">Atur akun petugas piket, guru, kepala sekolah, dan hak akses sistem.</p></div><button class="btn btn-pri" data-act="usr-new"><svg class="ic"><use href="#i-plus"/></svg>Tambah Pengguna</button></div>
+        <div class="card sm"><div class="filters" style="grid-template-columns:2fr 1fr 1fr;margin:0">
+          <div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input class="inp" id="u_q" placeholder="Cari nama atau username…"></div>
+          <select class="inp" id="u_role" aria-label="Peran"><option value="">Semua Peran</option><option value="admin">Admin</option><option value="piket">Petugas Piket</option><option value="kepsek">Kepala Sekolah</option><option value="guru">Guru</option></select>
+          <select class="inp" id="u_st" aria-label="Status"><option value="">Semua Status</option><option value="1">Aktif</option><option value="0">Nonaktif</option></select></div></div>
+        <div class="card mt" style="padding:0" id="usrBox"></div>
+      </section>
+
+      <section class="view" id="v-pengaturan">
+        <div class="page-h"><div><span class="eyebrow">Konfigurasi Sistem</span><h2 style="margin-top:4px">Pengaturan</h2><p class="sub">Kelola identitas sekolah, kategori tamu, tujuan kunjungan, kontak resmi, dan kop laporan.</p></div></div>
+        <div class="tabs" id="setTabs" role="tablist">
+          <button data-tab="profil" class="on"><svg class="ic sm"><use href="#i-cap"/></svg>Profil Sekolah</button>
+          <button data-tab="kategori"><svg class="ic sm"><use href="#i-users"/></svg>Kategori Tamu</button>
+          <button data-tab="tujuan"><svg class="ic sm"><use href="#i-file"/></svg>Tujuan Umum</button>
+          <button data-tab="kontak"><svg class="ic sm"><use href="#i-mail"/></svg>Kontak &amp; Media Sosial</button>
+          <button data-tab="kop"><svg class="ic sm"><use href="#i-table"/></svg>Kop Laporan</button>
+        </div>
+        <div class="card" id="setBody"></div>
+      </section>
+
+      <section class="view" id="v-tamusaya">
+        <div class="page-h"><div><h2>Tamu Saya</h2><p class="sub row" style="gap:8px"><svg class="ic sm"><use href="#i-info"/></svg>Hanya menampilkan tamu yang bertujuan kepada Anda</p></div></div>
+        <div class="card sm"><div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input class="inp" id="ts_q" placeholder="Cari nama tamu, instansi, atau keperluan…"></div></div>
+        <div class="card mt" style="padding:0" id="tsBox"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Modal, toast, kupu-kupu -->
+<div class="mh" id="mh" hidden><div class="modal" id="mbox" role="dialog" aria-modal="true"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="bfly" aria-hidden="true">
+  <svg viewBox="-16 -16 32 32">
+    <g class="wl"><path d="M0 0C-4-12-15-13-15-5-15 0-8 2 0 0Z" fill="#22D3EE"/><path d="M0 1C-4 10-12 12-11 6-10 2-5 1 0 1Z" fill="#3AB09E"/></g>
+    <g class="wr"><path d="M0 0C4-12 15-13 15-5 15 0 8 2 0 0Z" fill="#22D3EE"/><path d="M0 1C4 10 12 12 11 6 10 2 5 1 0 1Z" fill="#3AB09E"/></g>
+    <rect x="-1" y="-6" width="2" height="12" rx="1" fill="#0B1220"/>
+  </svg>
+</div>
+
+<noscript><p style="padding:24px;font-family:sans-serif">Aplikasi ini memerlukan JavaScript. Mohon aktifkan JavaScript di browser Anda.</p></noscript>
+<script defer src="js/api.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/public.js"></script>
+<script defer src="js/auth.js"></script>
+<script defer src="js/panel.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>
