@@ -30,6 +30,16 @@ document.addEventListener('click', ev => {
     case 'again': resetForm(); $('#f_nama').focus(); break;
     case 'status-back': renderStatus({ s: 'idle' }); break;
     // galeri
+    case 'tamu-edit': closeModal(); editTamuModal(d.id); break;
+    case 'tamu-del': closeModal(); deleteTamu([d.id]); break;
+    case 'rep-goto': { const t = $('#repData'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); break; }
+    case 'rep-del-toggle': S.rep.showDel = !S.rep.showDel; S.rep.sel.clear(); S.rep.page = 1; renderLaporan(); break;
+    case 'rep-sel': if (S.rep.sel.has(d.id)) S.rep.sel.delete(d.id); else S.rep.sel.add(d.id); renderRepData(); break;
+    case 'rep-selall': { const rows = repShown().slice((S.rep.page - 1) * REP_PER, S.rep.page * REP_PER); const all = rows.every(x => S.rep.sel.has(x.ID)); rows.forEach(x => all ? S.rep.sel.delete(x.ID) : S.rep.sel.add(x.ID)); renderRepData(); break; }
+    case 'rep-clear': S.rep.sel.clear(); renderRepData(); break;
+    case 'rep-delsel': deleteTamu(Array.from(S.rep.sel)); break;
+    case 'rep-restoresel': restoreTamu(Array.from(S.rep.sel)); break;
+    case 'rep-restore': restoreTamu([d.id]); break;
     case 'bfly-toggle': bflyToggle(); break;
     case 'att-book': attractBook(); break;
     case 'att-preview': atStart(true); break;
@@ -43,7 +53,7 @@ document.addEventListener('click', ev => {
     case 'st': setStatus(d.id, d.to); break;
     case 'det': detailModal(d.id); break;
     case 'dsave': saveDetail(d.id); break;
-    case 'pg': { const p = +d.p; if (d.t === 'riw') { S.filt.page = p; applyFilters(true); } break; }
+    case 'pg': { const p = +d.p; if (d.t === 'riw') { S.filt.page = p; applyFilters(true); } else if (d.t === 'repd') { S.rep.page = p; renderRepData(); } break; }
     case 'r-apply': readFilters(); applyFilters(); break;
     case 'r-reset': S.filt = { q: '', from: '', to: '', kat: '', tuj: '', page: 1 }; renderRiwayat(); break;
     case 'exp-xls': if (!S.filtered.length) { toast('Tidak ada data untuk diunduh.', 'warning'); break; } exportXls(S.filtered, 'Riwayat_Kunjungan_' + ymd(new Date()) + '.xls'); break;
@@ -96,6 +106,7 @@ document.addEventListener('input', ev => {
   else if (/^gf_/.test(id)) { gfPreview(); }
   else if (id === 'r_q') applyFiltersDeb();
   else if (id === 'org_q') { S.orgQ = t.value; renderDirectory(); }
+  else if (id === 'rep_q') { S.rep.q = t.value; S.rep.page = 1; renderRepData(); }
   else if (id === 'ts_q') renderTamuSaya();
   else if (id === 'g_q') renderGtk();
   else if (id === 'u_q') renderUsers();
@@ -106,7 +117,7 @@ document.addEventListener('change', ev => {
   if (['r_from', 'r_to', 'r_kat', 'r_tuj'].indexOf(id) >= 0) { readFilters(); applyFilters(); }
   else if (id === 'g_kel' || id === 'g_st') renderGtk();
   else if (id === 'u_role' || id === 'u_st') renderUsers();
-  else if (id === 'rep_bln' || id === 'rep_thn') { S.rep.m = +$('#rep_bln').value; S.rep.y = +$('#rep_thn').value; renderLaporan(); }
+  else if (id === 'rep_bln' || id === 'rep_thn') { S.rep.m = +$('#rep_bln').value; S.rep.y = +$('#rep_thn').value; S.rep.page = 1; S.rep.sel.clear(); renderLaporan(); }
   else if (id === 'gfFile') pickGtkPhoto(ev.target.files[0]);
   else if (id === 'gf_kel') { gfJabList(); gfPreview(); }
 });
@@ -130,6 +141,8 @@ $('#tamuForm').addEventListener('submit', submitTamu);
 $('#loginForm').addEventListener('submit', doLogin);
 $('#gtkForm').addEventListener('submit', saveGtk);
 window.addEventListener('online', flushQueue);
+window.addEventListener('pagehide', saveSnapshot);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveSnapshot(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { pollMs = 30000; poll(); flushQueue(); } });
 ['click', 'keydown'].forEach(n => document.addEventListener(n, () => { pollMs = 30000; }, { passive: true }));
 window.addEventListener('popstate', () => go(viewFromHash() || 'beranda', { fromHash: true }));

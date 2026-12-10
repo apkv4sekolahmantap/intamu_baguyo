@@ -418,6 +418,13 @@ tr.dragging{opacity:.4}tr.dragover td{border-top:2px solid var(--pri)}
 .toast b{display:block;font-size:14px}.toast span{color:var(--tx2)}
 @keyframes tin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 
+/* Koreksi data laporan */
+#repData{scroll-margin-top:84px}
+.chk{width:18px;height:18px;accent-color:var(--pri);cursor:pointer;vertical-align:middle}
+.sel-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 24px;background:rgba(58,176,158,.12);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.sel-bar b{margin-right:auto}
+.row-del td{opacity:.72}
+.toast-act{margin-left:12px;flex:none;align-self:center}
 /* Kupu-kupu pengikut mouse (desktop) */
 #bfly{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;z-index:400;opacity:0;transition:opacity .5s;will-change:transform;--fd:.3s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
 #bfly.on{opacity:1}

@@ -43,13 +43,23 @@ function enterPanel(first) {
   go(ok ? first : MENUS[u.peran][0], { replace: true });
 }
 function loadPanel(p, fromSnap) {
-  S.ver = p.ver;
+  S.ver = p.ver; S.cols = p.cols;
   if (!fromSnap) { try { sessionStorage.setItem('bt_panel', JSON.stringify({ uid: S.user && S.user.id, p: p })); } catch (e) {} }   // snapshot tab ini → muat ulang halaman instan
-  S.tamu = (p.tamu || []).map(a => { const o = {}; p.cols.forEach((c, i) => { o[c] = a[i]; }); return o; });
-  S.tamuById = new Map(S.tamu.map(r => [r.ID, r]));
+  S.tamuAll = (p.tamu || []).map(a => { const o = {}; p.cols.forEach((c, i) => { o[c] = a[i]; }); return o; });
+  S.tamuById = new Map(S.tamuAll.map(r => [r.ID, r]));
+  rebuildTamu();                       // S.tamu = data aktif, S.tamuDel = data yang dihapus (dapat dipulihkan)
   if (p.personel) { S.pAll = p.personel; syncPublic(); }
   S.gAll = p.galeri || S.gAll; S.users = p.users || S.users; S.pcfg = p.cfg || S.pcfg;
   S.ready = true;
+}
+/** Simpan keadaan terkini (termasuk perubahan optimistic) ke sessionStorage tab ini saat halaman ditutup/dimuat ulang. */
+function saveSnapshot() {
+  if (!S.user || !S.ready || !S.cols) return;
+  try {
+    sessionStorage.setItem('bt_panel', JSON.stringify({ uid: S.user.id, p: { ver: S.ver, cols: S.cols,
+      tamu: S.tamuAll.map(r => S.cols.map(c => (r[c] == null ? '' : r[c]))), personel: S.pAll.length ? S.pAll : undefined,
+      galeri: S.gAll, users: S.users, cfg: S.pcfg } }));
+  } catch (e) {}
 }
 function syncPublic() {
   if (!isAdmin() && S.user && S.user.peran === 'guru') return;

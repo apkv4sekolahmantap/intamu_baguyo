@@ -121,7 +121,7 @@ function detailModal(id) {
     '<div class="kv" style="margin-top:0;border-top:0">' + row('Asal / Pekerjaan', r.Instansi) + row('Kategori', r.Kategori) + row('NIP / Identitas', r.Identitas) + row('No. HP', r.HP) + row('Tanggal', tgl(r.Tanggal)) + row('Jam Datang', r.JamDatang) + row('Tujuan', r.NamaTujuan) + row('Keperluan', r.Detail) + '</div>' +
     (edit ? '<div class="fgrid mt2"><div class="field"><label for="d_st">Status</label><select class="inp" id="d_st">' + ['Menunggu', 'Diterima', 'Selesai'].map(s => '<option' + (s === r.Status ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></div>' +
       '<div class="field"><label for="d_jp">Jam Pulang</label><input class="inp" type="time" id="d_jp" value="' + esc(r.JamPulang) + '"></div><div class="field full"><label for="d_ct">Catatan petugas</label><textarea class="inp" id="d_ct" style="min-height:80px" maxlength="300">' + esc(r.Catatan) + '</textarea></div></div>' +
-      '<div class="modal-f"><button class="btn" data-act="mclose">Batal</button><button class="btn btn-pri" data-act="dsave" data-id="' + esc(id) + '">Simpan</button></div>'
+      '<div class="modal-f" style="justify-content:space-between"><div class="row" style="gap:8px"><button class="btn" style="color:var(--err)" data-act="tamu-del" data-id="' + esc(id) + '">' + ic('trash', 'sm') + 'Hapus</button><button class="btn" data-act="tamu-edit" data-id="' + esc(id) + '">' + ic('edit', 'sm') + 'Edit Data</button></div><div class="row" style="gap:8px"><button class="btn" data-act="mclose">Batal</button><button class="btn btn-pri" data-act="dsave" data-id="' + esc(id) + '">Simpan Status</button></div></div>'
       : '<div class="kv"><div><span>Status</span><span>' + pill(r.Status) + '</span></div>' + row('Jam Pulang', r.JamPulang) + row('Catatan', r.Catatan) + '</div><div class="modal-f"><button class="btn" data-act="mclose">Tutup</button></div>'));
 }
 function saveDetail(id) {
@@ -193,8 +193,119 @@ function renderLaporan() {
     '<div class="card" style="padding:0"><div class="card-h" style="padding:22px 24px 0"><div><h3>Ringkasan Data Kunjungan</h3><p class="sub">Jumlah tamu, rata-rata durasi layanan, dan persentase kontribusi</p></div><span class="live" style="margin-left:auto">Total: ' + tot + ' Tamu</span></div>' +
       (tot ? '<div class="tbl-wrap"><table class="tbl stack"><thead><tr><th>Kategori Tamu</th><th>Jumlah</th><th>Rata-rata Durasi</th><th>Persentase</th><th>Selesai</th></tr></thead><tbody>' +
         kList.map((k, i) => { const o = kat[k], p = Math.round(o.n * 100 / tot); return '<tr><td data-l="Kategori">' + esc(k) + '</td><td data-l="Jumlah">' + o.n + '</td><td data-l="Durasi" class="muted">' + (o.dn ? Math.round(o.d / o.dn) + ' menit' : '-') + '</td><td data-l="Persen"><div class="pb"><div class="track"><i style="width:' + p + '%;background:' + CCOL[i % 7] + '"></i></div><span>' + p + '%</span></div></td><td data-l="Selesai"><span class="pill st-Selesai">' + Math.round(o.s * 100 / o.n) + '%</span></td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty">Tidak ada data pada periode ini.</div>') + '</div>';
+  body.insertAdjacentHTML('beforeend', repDataShell()); renderRepData();
 }
 ENTER.laporan = renderLaporan;
+
+// ═════════════ KOREKSI DATA SEBELUM DICETAK (edit · hapus · pulihkan) ═════════════
+function rebuildTamu() {
+  S.tamu = S.tamuAll.filter(r => r.Dihapus !== 'Ya');
+  S.tamuDel = S.tamuAll.filter(r => r.Dihapus === 'Ya');
+}
+const REP_PER = 10;
+function repShown() {
+  const r = S.rep, pre = r.y + '-' + pad(r.m), q = (r.q || '').toLowerCase().trim();
+  return (r.showDel ? S.tamuDel : S.tamu).filter(x => x.Tanggal.indexOf(pre) === 0 && (!q || (x.Nama + ' ' + x.Instansi + ' ' + x.NamaTujuan + ' ' + x.Kategori).toLowerCase().indexOf(q) >= 0))
+    .sort((a, b) => (a.Tanggal + a.JamDatang).localeCompare(b.Tanggal + b.JamDatang));
+}
+function repDataShell() {
+  const r = S.rep, ed = canEdit(), pre = r.y + '-' + pad(r.m), nDel = S.tamuDel.filter(x => x.Tanggal.indexOf(pre) === 0).length;
+  return '<div class="card" id="repData" style="padding:0;margin-top:20px"><div class="card-h" style="padding:22px 24px 0"><div><h3>' + (r.showDel ? 'Data Terhapus' : 'Koreksi Data Sebelum Dicetak') + '</h3>' +
+    '<p class="sub">' + (r.showDel ? 'Data yang dihapus tidak ikut laporan. Pulihkan bila terhapus karena salah.' : 'Periksa kunjungan ' + BLN[r.m - 1] + ' ' + r.y + '. ' + (ed ? 'Perbaiki atau hapus data yang keliru; ringkasan, grafik, dan PDF langsung mengikuti.' : 'Hanya petugas piket dan admin yang dapat mengubah data.')) + '</p></div></div>' +
+    '<div class="row wrap" style="padding:0 24px 16px"><div class="searchbox" style="flex:1;min-width:220px"><svg class="ic"><use href="#i-search"/></svg><input class="inp" id="rep_q" placeholder="Cari nama, instansi, atau tujuan…" value="' + esc(r.q || '') + '"></div>' +
+    (ed ? '<button class="btn' + (r.showDel ? ' btn-pri' : '') + '" data-act="rep-del-toggle">' + ic('trash', 'sm') + (r.showDel ? 'Kembali ke data aktif' : 'Data terhapus (' + nDel + ')') + '</button>' : '') + '</div><div id="repTbl"></div></div>';
+}
+function renderRepData() {
+  const box = $('#repTbl'); if (!box) return;
+  const r = S.rep, ed = canEdit(), rows = repShown();
+  const ids = new Set(rows.map(x => x.ID)); Array.from(r.sel).forEach(id => { if (!ids.has(id)) r.sel.delete(id); });
+  const pages = Math.max(1, Math.ceil(rows.length / REP_PER)); if (r.page > pages) r.page = pages;
+  const slice = rows.slice((r.page - 1) * REP_PER, r.page * REP_PER), start = (r.page - 1) * REP_PER;
+  const allOn = slice.length && slice.every(x => r.sel.has(x.ID));
+  const bar = (ed && r.sel.size) ? '<div class="sel-bar"><b>' + r.sel.size + ' data dipilih</b>' + (r.showDel ? '<button class="btn btn-sm btn-pri" data-act="rep-restoresel">' + ic('refresh', 'sm') + 'Pulihkan Terpilih</button>' : '<button class="btn btn-sm btn-danger" data-act="rep-delsel">' + ic('trash', 'sm') + 'Hapus Terpilih</button>') + '<button class="btn btn-sm btn-ghost" data-act="rep-clear">Batal pilih</button></div>' : '';
+  box.innerHTML = bar + (slice.length ? '<div class="tbl-wrap"><table class="tbl stack"><thead><tr>' + (ed ? '<th style="width:40px"><input type="checkbox" class="chk" data-act="rep-selall" aria-label="Pilih semua di halaman"' + (allOn ? ' checked' : '') + '></th>' : '') +
+    '<th>No</th><th>Tanggal &amp; Jam</th><th>Nama Tamu</th><th>Kategori</th><th>Tujuan</th><th>Status</th>' + (ed ? '<th class="act">Aksi</th>' : '') + '</tr></thead><tbody>' +
+    slice.map((x, i) => '<tr' + (r.showDel ? ' class="row-del"' : '') + '>' + (ed ? '<td><input type="checkbox" class="chk" data-act="rep-sel" data-id="' + esc(x.ID) + '" aria-label="Pilih ' + esc(x.Nama) + '"' + (r.sel.has(x.ID) ? ' checked' : '') + '></td>' : '') +
+      '<td data-l="No">' + (start + i + 1) + '</td><td data-l="Waktu" class="nowrap"><span class="t1">' + tgl(x.Tanggal, true) + '</span><span class="t2">' + esc(x.JamDatang) + (x.JamPulang ? '–' + esc(x.JamPulang) : '') + '</span></td>' +
+      '<td data-l="Tamu"><span class="t1">' + esc(x.Nama) + '</span><span class="t2">' + esc(x.Instansi) + (r.showDel && x.DihapusOleh ? ' · dihapus oleh ' + esc(x.DihapusOleh) : '') + '</span></td><td data-l="Kategori" class="muted">' + esc(x.Kategori) + '</td><td data-l="Tujuan">' + tj(x.NamaTujuan) + '</td><td data-l="Status">' + pill(x.Status) + '</td>' +
+      (ed ? '<td class="act"><div class="acts">' + (r.showDel ? '<button class="btn btn-sm" data-act="rep-restore" data-id="' + esc(x.ID) + '">' + ic('refresh', 'sm') + 'Pulihkan</button>' : '<button class="icon-btn sm" data-act="tamu-edit" data-id="' + esc(x.ID) + '" aria-label="Edit ' + esc(x.Nama) + '">' + ic('edit', 'sm') + '</button><button class="icon-btn sm danger" data-act="tamu-del" data-id="' + esc(x.ID) + '" aria-label="Hapus ' + esc(x.Nama) + '">' + ic('trash', 'sm') + '</button>') + '</div></td>' : '') + '</tr>').join('') +
+    '</tbody></table></div><div class="tbl-foot"><span>Menampilkan ' + (start + 1) + '–' + (start + slice.length) + ' dari ' + rows.length + ' data</span>' + pagerHtml(r.page, pages, 'repd') + '</div>'
+    : '<div class="empty">' + ic(r.showDel ? 'trash' : 'users') + '<b>' + (r.showDel ? 'Tidak ada data terhapus' : 'Tidak ada data kunjungan') + '</b>pada ' + BLN[r.m - 1] + ' ' + r.y + (r.q ? ' yang sesuai pencarian' : '') + '.</div>');
+}
+function applyDeleted(ids, del) {
+  const now = ymd(new Date()) + ' ' + hm(new Date());
+  ids.forEach(id => { const x = S.tamuById.get(id); if (!x) return; x.Dihapus = del ? 'Ya' : ''; x.DihapusOleh = del ? (S.user ? S.user.nama : '') : ''; x.DihapusPada = del ? now : ''; });
+  rebuildTamu(); S.rep.sel.clear(); renderCurrent(); updateBell();
+}
+async function deleteTamu(ids) {
+  ids = ids.filter(id => { const x = S.tamuById.get(id); return x && x.Dihapus !== 'Ya'; });
+  if (!ids.length) return;
+  const one = ids.length === 1 ? S.tamuById.get(ids[0]) : null;
+  if (!(await confirmBox({ title: 'Hapus data pengunjung?', text: (one ? 'Data “' + one.Nama + '”' : ids.length + ' data terpilih') + ' tidak akan ikut riwayat, statistik, dan laporan PDF. Anda masih dapat memulihkannya dari “Data terhapus”.', ok: 'Hapus', danger: true }))) return;
+  applyDeleted(ids, true);                                           // ← langsung hilang dari tampilan
+  try {
+    const r = await call('apiDeleteTamu', S.token, ids);
+    if (!r.success) throw new Error(r.message);
+    S.ver = r.data.ver;
+    toast(r.data.jumlah + ' data dihapus.', 'success', null, { label: 'Urungkan', fn: () => restoreTamu(ids, true) });
+  } catch (e) { applyDeleted(ids, false); toast(netMsg(e), 'error', 'Penghapusan dibatalkan'); }
+}
+async function restoreTamu(ids, quiet) {
+  ids = ids.filter(id => { const x = S.tamuById.get(id); return x && x.Dihapus === 'Ya'; });
+  if (!ids.length) return;
+  applyDeleted(ids, false);
+  try { const r = await call('apiRestoreTamu', S.token, ids); if (!r.success) throw new Error(r.message); S.ver = r.data.ver; toast(r.data.jumlah + ' data dipulihkan.', 'success'); }
+  catch (e) { applyDeleted(ids, true); toast(netMsg(e), 'error', 'Pemulihan dibatalkan'); }
+}
+const TAMU_EDIT_FIELDS = ['Nama', 'Identitas', 'Instansi', 'Kategori', 'HP', 'Tanggal', 'JamDatang', 'JamPulang', 'IDPersonel', 'NamaTujuan', 'Detail', 'Status', 'Catatan'];
+function editTamuModal(id) {
+  const r = S.tamuById.get(id); if (!r || r.Dihapus === 'Ya') return;
+  const kats = (S.cfg.kategoriTamu || []).slice(); if (r.Kategori && kats.indexOf(r.Kategori) < 0) kats.push(r.Kategori);
+  const units = (S.cfg.unitLayanan || []).slice(); if (!r.IDPersonel && r.NamaTujuan && units.indexOf(r.NamaTujuan) < 0) units.push(r.NamaTujuan);
+  const gtk = (S.pAll || []).filter(p => p.aktif !== false || p.id === r.IDPersonel);
+  const cur = r.IDPersonel ? 'gtk:' + r.IDPersonel : 'unit:' + r.NamaTujuan;
+  let gopts = gtk.map(p => '<option value="gtk:' + esc(p.id) + '"' + (cur === 'gtk:' + p.id ? ' selected' : '') + '>' + esc(p.nama) + ' — ' + esc(p.jabatan) + '</option>').join('');
+  if (r.IDPersonel && !gtk.some(p => p.id === r.IDPersonel)) gopts += '<option value="gtk:' + esc(r.IDPersonel) + '" selected>' + esc(r.NamaTujuan) + '</option>';
+  openModal('<div class="modal-h"><div><span class="eyebrow">' + esc(r.Kode) + '</span><h3>Edit Data Kunjungan</h3></div><button class="icon-btn sm" data-act="mclose" aria-label="Tutup">' + ic('x') + '</button></div>' +
+    '<form id="etForm" novalidate><div class="fgrid">' +
+    '<div class="field"><label for="et_nama">Nama Lengkap <span class="req">*</span></label><input class="inp" id="et_nama" maxlength="100" value="' + esc(r.Nama) + '"></div>' +
+    '<div class="field"><label for="et_ident">NIP / Identitas</label><input class="inp" id="et_ident" maxlength="40" value="' + esc(r.Identitas) + '"></div>' +
+    '<div class="field"><label for="et_inst">Pekerjaan / Asal Instansi <span class="req">*</span></label><input class="inp" id="et_inst" maxlength="120" value="' + esc(r.Instansi) + '"></div>' +
+    '<div class="field"><label for="et_hp">No. HP / WhatsApp <span class="req">*</span></label><input class="inp" id="et_hp" type="tel" maxlength="18" value="' + esc(r.HP) + '"></div>' +
+    '<div class="field"><label for="et_tgl">Tanggal <span class="req">*</span></label><input class="inp" id="et_tgl" type="date" value="' + esc(r.Tanggal) + '"></div>' +
+    '<div class="field"><label for="et_kat">Kategori Tamu</label><select class="inp" id="et_kat">' + kats.map(k => '<option' + (k === r.Kategori ? ' selected' : '') + '>' + esc(k) + '</option>').join('') + '</select></div>' +
+    '<div class="field"><label for="et_jam">Jam Datang <span class="req">*</span></label><input class="inp" id="et_jam" type="time" value="' + esc(r.JamDatang) + '"></div>' +
+    '<div class="field"><label for="et_jp">Jam Pulang</label><input class="inp" id="et_jp" type="time" value="' + esc(r.JamPulang) + '"></div>' +
+    '<div class="field full"><label for="et_tuj">Tujuan Kunjungan</label><select class="inp" id="et_tuj"><optgroup label="GTK">' + gopts + '</optgroup><optgroup label="Unit Layanan">' + units.map(u => '<option value="unit:' + esc(u) + '"' + (cur === 'unit:' + u ? ' selected' : '') + '>' + esc(u) + '</option>').join('') + '</optgroup></select></div>' +
+    '<div class="field"><label for="et_st">Status</label><select class="inp" id="et_st">' + ['Menunggu', 'Diterima', 'Selesai'].map(s => '<option' + (s === r.Status ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></div><div></div>' +
+    '<div class="field full"><label for="et_det">Detail Tujuan</label><textarea class="inp" id="et_det" maxlength="500" style="min-height:80px">' + esc(r.Detail) + '</textarea></div>' +
+    '<div class="field full"><label for="et_cat">Catatan Petugas</label><textarea class="inp" id="et_cat" maxlength="300" style="min-height:64px">' + esc(r.Catatan) + '</textarea></div></div>' +
+    '<div class="err-box mt" id="etErr" hidden></div><div class="modal-f"><button type="button" class="btn" data-act="mclose">Batal</button><button class="btn btn-pri" type="submit">Simpan Perubahan</button></div></form>', 'wide');
+  $('#etForm').onsubmit = ev => { ev.preventDefault(); saveEditTamu(id); };
+}
+async function saveEditTamu(id) {
+  const r = S.tamuById.get(id), eb = $('#etErr'), v = k => $('#' + k).value.trim();
+  const fail = m => { eb.textContent = m; eb.hidden = false; };
+  const hp = v('et_hp').replace(/[\s\-().]/g, ''), jam = v('et_jam'), jp = v('et_jp');
+  if (v('et_nama').length < 2) return fail('Nama lengkap wajib diisi.');
+  if (!v('et_inst')) return fail('Pekerjaan / asal instansi wajib diisi.');
+  if (!/^(\+?62|0)8\d{7,12}$/.test(hp)) return fail('Nomor HP/WhatsApp tidak valid (contoh: 0812xxxxxxxx).');
+  if (!v('et_tgl')) return fail('Tanggal wajib diisi.');
+  if (!jam) return fail('Jam datang wajib diisi.');
+  if (jp && jp < jam) return fail('Jam pulang tidak boleh lebih awal dari jam datang.');
+  const tj = $('#et_tuj').value, type = tj.slice(0, tj.indexOf(':')), tid = tj.slice(tj.indexOf(':') + 1);
+  const payload = { nama: v('et_nama'), identitas: v('et_ident'), instansi: v('et_inst'), hp: hp, tanggal: v('et_tgl'), jam: jam, jamPulang: jp, kategori: $('#et_kat').value, tujuanType: type, tujuanId: tid, detail: $('#et_det').value.trim(), status: $('#et_st').value, catatan: $('#et_cat').value.trim() };
+  const snap = {}; TAMU_EDIT_FIELDS.forEach(k => { snap[k] = r[k]; });
+  const pr = type === 'gtk' ? (S.pAll || []).filter(p => p.id === tid)[0] : null;
+  Object.assign(r, { Nama: payload.nama, Identitas: payload.identitas, Instansi: payload.instansi, Kategori: payload.kategori, HP: hp, Tanggal: payload.tanggal, JamDatang: jam, JamPulang: jp,
+    IDPersonel: type === 'gtk' ? tid : '', NamaTujuan: type === 'gtk' ? (pr ? pr.nama + ' — ' + pr.jabatan : r.NamaTujuan) : tid, Detail: payload.detail, Status: payload.status, Catatan: payload.catatan });
+  closeModal(); renderCurrent(); updateBell();                         // ← tampilan & ringkasan langsung berubah
+  try {
+    const res = await call('apiEditTamu', S.token, id, payload);
+    if (!res.success) throw new Error(res.message);
+    Object.assign(r, res.data.item); S.ver = res.data.ver; renderCurrent(); toast('Data kunjungan diperbarui.', 'success');
+  } catch (e) { Object.assign(r, snap); renderCurrent(); updateBell(); toast(netMsg(e), 'error', 'Perubahan dibatalkan'); }
+}
 
 // ═════════════ TAMU SAYA (guru) ═════════════
 function renderTamuSaya() {

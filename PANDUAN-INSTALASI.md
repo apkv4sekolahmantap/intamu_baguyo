@@ -180,3 +180,21 @@ Aturan emas: ubah struktur hanya lewat `migrateDatabase()`, jangan menggeser/men
 - Untuk layar informasi/kios: buka situs di browser PC lalu tekan **F11** (layar penuh) dan biarkan tidak disentuh.
 
 **Pembaruan versi ini:** tempel ulang `Kode.gs` di editor Apps Script lalu **Deploy → Manage deployments → Edit → New version** (menambah empat pengaturan baru; tidak mengubah struktur data), dan push ulang folder frontend (`git add . && git commit -m "kupu-kupu dan layar tunggu" && git push`). Tekan **Ctrl+Shift+R** bila tampilan lama masih muncul.
+
+## BAGIAN I — KOREKSI DATA SEBELUM CETAK LAPORAN
+Di menu **Laporan** (login Admin atau Petugas Piket), di bawah ringkasan terdapat kartu **"Koreksi Data Sebelum Dicetak"** berisi seluruh kunjungan pada bulan yang dipilih. Tombol **Koreksi Data** di bagian atas halaman langsung menggulir ke sana.
+
+| Aksi | Cara | Catatan |
+|---|---|---|
+| **Edit** | ikon ✏ pada baris | nama, identitas, instansi, no. HP, tanggal, jam datang/pulang, kategori, tujuan (GTK atau unit), status, detail, catatan. Divalidasi di browser dan server. |
+| **Hapus** | ikon 🗑 pada baris | konfirmasi dulu; muncul tombol **Urungkan** selama 9 detik |
+| **Hapus massal** | centang beberapa baris → **Hapus Terpilih** | maksimal 300 data per tindakan |
+| **Data terhapus** | tombol "Data terhapus (n)" | menampilkan data yang dihapus beserta siapa yang menghapus; **Pulihkan** satu per satu atau terpilih |
+
+- Setiap perubahan **langsung** memperbarui ringkasan, grafik, donat kategori, dan tabel; PDF dan Excel yang dicetak sesudahnya sudah memuat data yang telah dikoreksi.
+- **Hapus bersifat lunak**: data hanya ditandai "Dihapus" (siapa dan kapan tercatat), tidak ikut riwayat, statistik, dan PDF, tetapi masih bisa dipulihkan. Data tidak benar-benar hilang dari Spreadsheet (kolom `Dihapus`, `DihapusOleh`, `DihapusPada`). Untuk membersihkan permanen, hapus barisnya langsung di Google Sheets.
+- Yang boleh mengedit/menghapus: **Admin** dan **Petugas Piket**. Kepala Sekolah hanya melihat; Guru tidak melihat data terhapus sama sekali.
+- Dari **Riwayat Kunjungan → Detail**, tombol **Edit Data** dan **Hapus** juga tersedia.
+- Data terhapus tidak dapat diubah statusnya sebelum dipulihkan.
+
+**Pembaruan versi ini:** tempel ulang `Kode.gs` dan `Setup.gs` di editor Apps Script, lalu jalankan **`migrateDatabase(true)`** (simulasi) dan **`migrateDatabase()`** — migrasi v4 menambah tiga kolom di ujung sheet **Tamu** setelah membuat cadangan otomatis; data lama tidak berubah. Setelah itu **Deploy → Manage deployments → Edit → New version**, lalu push ulang folder frontend.

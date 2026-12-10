@@ -42,23 +42,25 @@ const JAB = {
 };
 const ROLE_LABEL = { admin: 'Administrator', piket: 'Petugas Piket', kepsek: 'Kepala Sekolah', guru: 'Guru' };
 
-function toast(msg, type, title) {
+function toast(msg, type, title, action) {
   const box = $('#toasts'), t = document.createElement('div');
   t.className = 'toast ' + (type || 'info');
-  t.innerHTML = '<div>' + (title ? '<b>' + esc(title) + '</b>' : '') + '<span>' + esc(msg) + '</span></div>';
+  t.innerHTML = '<div style="flex:1">' + (title ? '<b>' + esc(title) + '</b>' : '') + '<span>' + esc(msg) + '</span></div>' + (action ? '<button class="btn btn-sm toast-act">' + esc(action.label) + '</button>' : '');
+  const kill = () => { t.classList.add('out'); setTimeout(() => t.remove(), 230); };
+  if (action) t.querySelector('.toast-act').onclick = () => { kill(); action.fn(); };
   box.appendChild(t);
   while (box.children.length > 4) box.removeChild(box.firstChild);
-  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 230); }, type === 'error' ? 5500 : 3200);
+  setTimeout(kill, action ? 9000 : (type === 'error' ? 5500 : 3200));
 }
 
 // ── State ───────────────────────────────────────────────────
 const S = {
   boot: {}, bootLoaded: false, bootError: '', cfg: {}, personel: [], galeri: [],
   token: ls.get('bt_token', ''), user: ls.getJ('bt_user', null),
-  ready: false, tamu: [], tamuById: new Map(), pAll: [], gAll: [], users: [], pcfg: null, ver: '',
+  ready: false, tamuAll: [], tamu: [], tamuDel: [], tamuById: new Map(), pAll: [], gAll: [], users: [], pcfg: null, ver: '',
   view: 'beranda', filt: { q: '', from: '', to: '', kat: '', tuj: '', page: 1 }, filtered: [],
   tujuan: null, kategori: '', galCat: 'Semua', orgGrp: 'Semua', orgQ: '', gtkEdit: null, gtkPhoto: null, setTab: 'profil', setDraft: null,
-  rep: { m: new Date().getMonth() + 1, y: new Date().getFullYear() }, polling: false, sending: false
+  rep: { m: new Date().getMonth() + 1, y: new Date().getFullYear(), q: '', page: 1, sel: new Set(), showDel: false }, polling: false, sending: false
 };
 const PUBLIC_VIEWS = ['beranda', 'bukutamu', 'organisasi', 'galeri', 'tentang', 'login'];
 const MENUS = {
