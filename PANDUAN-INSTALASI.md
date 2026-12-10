@@ -166,3 +166,17 @@ Aturan emas: ubah struktur hanya lewat `migrateDatabase()`, jangan menggeser/men
 | Foto GTK tidak tampil | Foto di Drive harus "Anyone with the link" (otomatis); tunggu beberapa detik setelah unggah |
 | "Terlalu banyak percobaan gagal" | Tunggu 10 menit |
 | Versi lama masih tampil | Ctrl+Shift+R |
+
+## BAGIAN H — KUPU-KUPU & LAYAR TUNGGU (tayangan foto otomatis)
+
+**Kupu-kupu pengikut mouse** — aktif otomatis di komputer/PC/laptop yang memakai mouse. Terbang mengejar kursor dengan sedikit tertinggal, melayang saat kursor diam, dan sayapnya mengepak lebih cepat saat melaju. Tidak muncul di layar sentuh, dan tidak menghalangi klik. Pengunjung dapat mematikannya lewat tombol **"Kupu-kupu: Aktif"** di footer (pilihan tersimpan di perangkat). Bila sistem pengguna memilih "kurangi animasi", kupu-kupu tetap tampil tetapi sayapnya mengepak lebih pelan.
+
+**Layar tunggu** — di komputer/PC/laptop (layar ≥ 900 px dengan mouse), seluruh foto **Jajaran Organisasi & GTK** dan **Galeri Kegiatan** tampil otomatis layar penuh, bergilir dengan jam, nama sekolah, nama/jabatan/tugas pokok (GTK) atau judul/tanggal (galeri).
+- Muncul **sebelum layar disentuh** (default 6 detik setelah halaman dibuka) dan **muncul lagi** setelah layar dibiarkan diam (default 60 detik).
+- Berhenti seketika bila mouse digerakkan, diklik, atau tombol ditekan. Tombol **"Isi Buku Tamu Sekarang"** di tayangan langsung membuka formulir.
+- Tidak muncul di ponsel/tablet, di panel petugas, saat jendela dialog terbuka, atau saat pengunjung sedang mengisi formulir.
+- Hanya foto yang sudah diunggah yang ditayangkan: GTK yang berstatus **Tampil** dan memiliki foto, serta foto galeri. Jika belum ada foto sama sekali, tayangan tidak muncul.
+- Atur di **Pengaturan → Layar Tunggu** (login Admin): aktif/nonaktif, detik mulai, detik tayang ulang, dan lama tiap foto (3–30 detik). Tombol **"Coba Tayangan Sekarang"** untuk pratinjau.
+- Untuk layar informasi/kios: buka situs di browser PC lalu tekan **F11** (layar penuh) dan biarkan tidak disentuh.
+
+**Pembaruan versi ini:** tempel ulang `Kode.gs` di editor Apps Script lalu **Deploy → Manage deployments → Edit → New version** (menambah empat pengaturan baru; tidak mengubah struktur data), dan push ulang folder frontend (`git add . && git commit -m "kupu-kupu dan layar tunggu" && git push`). Tekan **Ctrl+Shift+R** bila tampilan lama masih muncul.

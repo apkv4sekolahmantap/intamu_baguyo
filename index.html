@@ -259,7 +259,7 @@
       <div><span class="eyebrow">Hubungi Kami</span><div class="muted">Contact Center</div><div class="big" data-bind="kontak">-</div><small>No. Pengaduan</small><div class="big" data-bind="pengaduan">-</div></div>
       <div><span class="eyebrow">Media Sosial</span><div class="chips" id="socials"></div></div>
     </div>
-    <div class="pub-foot-in"><span>© <span id="yr"></span> <span data-bind="namaLengkap">Buku Tamu Cerdas SDN 047</span>. Seluruh hak cipta dilindungi.</span>
+    <div class="pub-foot-in"><button class="btn btn-ghost btn-sm bfly-tgl" id="bflyTgl" data-act="bfly-toggle" aria-pressed="true" hidden><svg class="ic sm"><use href="#i-zap"/></svg><span>Kupu-kupu: Aktif</span></button><span>© <span id="yr"></span> <span data-bind="namaLengkap">Buku Tamu Cerdas SDN 047</span>. Seluruh hak cipta dilindungi.</span>
       <nav><button data-go="beranda">Beranda</button><button data-go="bukutamu">Buku Tamu</button><button data-go="organisasi">Organisasi</button><button data-go="galeri">Galeri</button><button data-go="tentang">Tentang</button></nav></div>
   </div></footer>
 </div>
@@ -373,6 +373,7 @@
           <button data-tab="tujuan"><svg class="ic sm"><use href="#i-file"/></svg>Tujuan Umum</button>
           <button data-tab="kontak"><svg class="ic sm"><use href="#i-mail"/></svg>Kontak &amp; Media Sosial</button>
           <button data-tab="kop"><svg class="ic sm"><use href="#i-table"/></svg>Kop Laporan</button>
+          <button data-tab="layar"><svg class="ic sm"><use href="#i-images"/></svg>Layar Tunggu</button>
         </div>
         <div class="card" id="setBody"></div>
       </section>
@@ -391,11 +392,29 @@
 <div class="mh" id="mh" hidden><div class="modal" id="mbox" role="dialog" aria-modal="true"></div></div>
 <div id="toasts" aria-live="polite"></div>
 <div id="bfly" aria-hidden="true">
-  <svg viewBox="-16 -16 32 32">
-    <g class="wl"><path d="M0 0C-4-12-15-13-15-5-15 0-8 2 0 0Z" fill="#22D3EE"/><path d="M0 1C-4 10-12 12-11 6-10 2-5 1 0 1Z" fill="#3AB09E"/></g>
-    <g class="wr"><path d="M0 0C4-12 15-13 15-5 15 0 8 2 0 0Z" fill="#22D3EE"/><path d="M0 1C4 10 12 12 11 6 10 2 5 1 0 1Z" fill="#3AB09E"/></g>
-    <rect x="-1" y="-6" width="2" height="12" rx="1" fill="#0B1220"/>
+  <svg viewBox="-22 -22 44 44">
+    <defs>
+      <linearGradient id="bfg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB347"/><stop offset=".55" stop-color="#FF5C8A"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+      <linearGradient id="bfg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7AA8"/><stop offset="1" stop-color="#6D5BF6"/></linearGradient>
+    </defs>
+    <g class="wl"><path d="M0-2C-6-17-21-19-20-7-19-1-8 1 0 0Z" fill="url(#bfg1)" stroke="#3b1450" stroke-opacity=".55" stroke-width=".7"/><path d="M0 1C-6 2-14 5-14 12-14 19-4 16 0 4Z" fill="url(#bfg2)" stroke="#3b1450" stroke-opacity=".55" stroke-width=".7"/><circle cx="-13" cy="-9" r="2.3" fill="#fff" fill-opacity=".8"/><circle cx="-9" cy="-5" r="1.1" fill="#fff" fill-opacity=".7"/><circle cx="-8" cy="11" r="1.7" fill="#fff" fill-opacity=".7"/></g>
+    <g class="wr"><path d="M0-2C6-17 21-19 20-7 19-1 8 1 0 0Z" fill="url(#bfg1)" stroke="#3b1450" stroke-opacity=".55" stroke-width=".7"/><path d="M0 1C6 2 14 5 14 12 14 19 4 16 0 4Z" fill="url(#bfg2)" stroke="#3b1450" stroke-opacity=".55" stroke-width=".7"/><circle cx="13" cy="-9" r="2.3" fill="#fff" fill-opacity=".8"/><circle cx="9" cy="-5" r="1.1" fill="#fff" fill-opacity=".7"/><circle cx="8" cy="11" r="1.7" fill="#fff" fill-opacity=".7"/></g>
+    <ellipse cx="0" cy="0" rx="1.4" ry="7" fill="#1b1030"/><circle cx="0" cy="-7.5" r="1.7" fill="#1b1030"/>
+    <path d="M-.6-8.5Q-3-13-5-13.8M.6-8.5Q3-13 5-13.8" stroke="#1b1030" stroke-width=".7" fill="none" stroke-linecap="round"/>
   </svg>
+</div>
+<div id="attract" hidden role="dialog" aria-label="Tayangan foto sekolah">
+  <div class="att-stage" id="attStage"></div>
+  <div class="att-top">
+    <div class="att-brand"><span class="brand-ic"><svg class="ic"><use href="#i-cap"/></svg></span><div><b data-bind="namaSekolah">SDN 047</b><small>Buku Tamu Cerdas</small></div></div>
+    <div class="att-clock"><b id="attTime">--:--</b><small id="attDate"></small></div>
+  </div>
+  <div class="att-bottom">
+    <div class="att-progress"><i id="attBar"></i></div>
+    <div class="att-row"><span class="att-hint">Sentuh layar atau gerakkan mouse untuk mulai</span>
+      <button class="btn btn-pri btn-lg att-cta" data-act="att-book">Isi Buku Tamu Sekarang <svg class="ic"><use href="#i-arrow-r"/></svg></button>
+      <span class="att-count" id="attCount"></span></div>
+  </div>
 </div>
 
 <noscript><p style="padding:24px;font-family:sans-serif">Aplikasi ini memerlukan JavaScript. Mohon aktifkan JavaScript di browser Anda.</p></noscript>
@@ -404,6 +423,8 @@
 <script defer src="js/public.js"></script>
 <script defer src="js/auth.js"></script>
 <script defer src="js/panel.js"></script>
+<script defer src="js/butterfly.js"></script>
+<script defer src="js/attract.js"></script>
 <script defer src="js/app.js"></script>
 </body>
 </html>

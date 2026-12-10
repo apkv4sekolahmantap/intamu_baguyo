@@ -419,15 +419,52 @@ tr.dragging{opacity:.4}tr.dragover td{border-top:2px solid var(--pri)}
 @keyframes tin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 
 /* Kupu-kupu pengikut mouse (desktop) */
-#bfly{position:fixed;left:0;top:0;width:30px;height:30px;pointer-events:none;z-index:400;opacity:0;transition:opacity .4s;will-change:transform;margin:-15px 0 0 -15px}
-#bfly.on{opacity:.95}
+#bfly{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;z-index:400;opacity:0;transition:opacity .5s;will-change:transform;--fd:.3s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#bfly.on{opacity:1}
 #bfly svg{width:100%;height:100%;overflow:visible}
-#bfly .wl,#bfly .wr{transform-box:fill-box;animation:flap .32s ease-in-out infinite alternate}
-#bfly .wl{transform-origin:100% 50%}#bfly .wr{transform-origin:0% 50%;animation-name:flap2}
-@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
-@keyframes flap2{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+#bfly .wl,#bfly .wr{transform-box:fill-box;animation:flap var(--fd) ease-in-out infinite alternate}
+#bfly .wl{transform-origin:100% 55%}#bfly .wr{transform-origin:0% 55%}
+#bfly[data-calm] .wl,#bfly[data-calm] .wr{animation-duration:.55s!important}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.16)}}
 @media (hover:none),(pointer:coarse){#bfly{display:none!important}}
-@media (prefers-reduced-motion:reduce){#bfly{display:none!important}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.bfly-tgl{display:inline-flex}
+.bfly-tgl[hidden]{display:none!important}
+
+/* Layar tunggu (tayangan foto otomatis) */
+body.att-on{overflow:hidden}
+#attract{position:fixed;inset:0;z-index:350;background:#05080f;color:#fff;opacity:0;transition:opacity .45s ease;overflow:hidden;cursor:none;font-family:var(--f-body)}
+#attract.show{opacity:1}
+#attract[hidden]{display:none!important}
+.att-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.att-slide.cur{opacity:1}
+.att-bg{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(42px) brightness(.42) saturate(1.25);transform:scale(1.1)}
+.att-main{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(32px,5vw,110px);padding:104px 7vw 150px}
+.att-fig{margin:0;flex:none}
+.att-fig img{display:block;max-height:calc(100vh - 270px);max-width:54vw;width:auto;height:auto;border-radius:22px;box-shadow:0 30px 90px rgba(0,0,0,.65);animation:kb var(--sd,6s) ease-out both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.045)}}
+.att-cap{max-width:min(32vw,560px);min-width:240px}
+.att-cap>*{animation:capin .9s .35s both}
+.att-cap>*:nth-child(2){animation-delay:.5s}.att-cap>*:nth-child(3){animation-delay:.65s}.att-cap>*:nth-child(4){animation-delay:.8s}.att-cap>*:nth-child(5){animation-delay:.95s}
+@keyframes capin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.att-tag{display:inline-block;padding:7px 16px;border-radius:99px;background:rgba(34,211,238,.16);border:1px solid rgba(34,211,238,.35);color:#22D3EE;font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.att-cap h2{font-size:clamp(28px,3.7vw,60px);line-height:1.08;margin:18px 0 12px;letter-spacing:-.02em}
+.att-sub{font-size:clamp(16px,1.7vw,26px);color:#7ee8f7;font-weight:600}
+.att-unit{display:inline-block;margin-top:12px;padding:4px 14px;border-radius:99px;background:rgba(255,255,255,.1);font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
+.att-desc{margin-top:18px;color:rgba(255,255,255,.74);font-size:clamp(14px,1.25vw,20px);line-height:1.65}
+.att-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:26px 44px;background:linear-gradient(rgba(5,8,15,.78),transparent)}
+.att-brand{display:flex;align-items:center;gap:14px}.att-brand b{font-family:var(--f-head);font-size:24px;display:block;line-height:1.1}.att-brand small{color:rgba(255,255,255,.65);font-size:14px}
+.att-brand .brand-ic{width:48px;height:48px;border-radius:14px}
+.att-clock{text-align:right}.att-clock b{font-family:var(--f-head);font-size:40px;line-height:1;display:block}.att-clock small{color:rgba(255,255,255,.7);font-size:15px}
+.att-bottom{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 44px 28px;background:linear-gradient(transparent,rgba(5,8,15,.85))}
+.att-progress{height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;margin-bottom:18px}
+.att-progress i{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,var(--pri),var(--acc));animation:attbar var(--sd,6s) linear both}
+@keyframes attbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.att-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.att-hint{font-size:clamp(15px,1.4vw,22px);font-weight:600;color:rgba(255,255,255,.9);animation:pulse 2.4s infinite}
+.att-cta{cursor:pointer}.att-count{font-size:14px;color:rgba(255,255,255,.6);min-width:70px;text-align:right}
+@media (prefers-reduced-motion:reduce){.att-fig img{animation:none}}
+
+@media (prefers-reduced-motion:reduce){.view.active,.toast,.modal,.drawer,.sidebar,.skel{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* ── Responsif (mobile-first fallback) ───────────────────── */
 @media (max-width:1100px){

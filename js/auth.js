@@ -57,14 +57,14 @@ function syncPublic() {
   if (isAdmin()) { S.galeri = S.gAll.map(g => ({ id: g.id, judul: g.judul, kategori: g.kategori, tanggal: g.tanggal, foto: g.foto })); if (S.pcfg) S.cfg = pubFromFull(S.pcfg); }
   renderDirectory(); renderKategori(); tujuanLabel(); renderBrand();
 }
-function pubFromFull(c) { return { namaSekolah: c.namaSekolah, namaLengkap: c.namaLengkap, alamat: c.alamat, kontak: c.kontak, pengaduan: c.pengaduan, facebook: c.facebook, instagram: c.instagram, youtube: c.youtube, urlAplikasi: c.urlAplikasi, kategoriTamu: c.kategoriTamu, tujuanUmum: c.tujuanUmum, unitLayanan: c.unitLayanan }; }
+function pubFromFull(c) { return { namaSekolah: c.namaSekolah, namaLengkap: c.namaLengkap, alamat: c.alamat, kontak: c.kontak, pengaduan: c.pengaduan, facebook: c.facebook, instagram: c.instagram, youtube: c.youtube, urlAplikasi: c.urlAplikasi, kategoriTamu: c.kategoriTamu, tujuanUmum: c.tujuanUmum, unitLayanan: c.unitLayanan, layarTunggu: c.layarTunggu, layarTungguAwal: c.layarTungguAwal, layarTungguDetik: c.layarTungguDetik, slideDetik: c.slideDetik }; }
 async function resume(first) {
   if (!S.token || !S.user) { S.token = ''; S.user = null; return; }
   try { const sn = JSON.parse(sessionStorage.getItem('bt_panel') || 'null'); if (sn && sn.uid === S.user.id) loadPanel(sn.p, true); } catch (e) {}
   enterPanel(first); // tampil instan (dari snapshot tab / kerangka), data terbaru menyusul
   try {
     const r = await call('apiResume', S.token);
-    if (r.success) { S.user = r.data.user; ls.setJ('bt_user', S.user); loadPanel(r.data.panel); renderCurrent(); updateBell(); if (S.user.wajibGanti) pwModal(true); }
+    if (r.success) { S.user = r.data.user; ls.setJ('bt_user', S.user); if (!S.pending) { loadPanel(r.data.panel); renderCurrent(); updateBell(); } if (S.user.wajibGanti) pwModal(true); }
   } catch (e) { toast(netMsg(e), 'warning', 'Gagal memuat data panel'); }
 }
 function profileModal() {

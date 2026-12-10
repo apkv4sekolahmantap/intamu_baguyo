@@ -413,12 +413,13 @@ const TABKEYS = {
   profil: ['namaSekolah', 'namaLengkap', 'npsn', 'kepsek', 'nipKepsek', 'alamat', 'urlAplikasi', 'unitLayanan'],
   kategori: ['kategoriTamu'], tujuan: ['tujuanUmum'],
   kontak: ['kontak', 'pengaduan', 'facebook', 'instagram', 'youtube', 'notifEmail'],
-  kop: ['kopBaris1', 'kopBaris2', 'kopBaris3']
+  kop: ['kopBaris1', 'kopBaris2', 'kopBaris3'],
+  layar: ['layarTunggu', 'layarTungguAwal', 'layarTungguDetik', 'slideDetik']
 };
 function inp(k, label, o) {
   o = o || {}; const v = S.setDraft[k] || '';
   return '<div class="field' + (o.full ? ' full' : '') + '"><label for="s_' + k + '">' + label + (o.req ? ' <span class="req">*</span>' : '') + '</label>' +
-    (o.area ? '<textarea class="inp" id="s_' + k + '" data-k="' + k + '" maxlength="300" style="min-height:90px">' + esc(v) + '</textarea>' : '<input class="inp" id="s_' + k + '" data-k="' + k + '" maxlength="300" value="' + esc(v) + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '>') +
+    (o.area ? '<textarea class="inp" id="s_' + k + '" data-k="' + k + '" maxlength="300" style="min-height:90px">' + esc(v) + '</textarea>' : '<input class="inp" id="s_' + k + '"' + (o.num ? ' type="number" inputmode="numeric" min="' + o.num[0] + '" max="' + o.num[1] + '"' : '') + ' data-k="' + k + '" maxlength="300" value="' + esc(v) + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '>') +
     (o.help ? '<span class="fhelp">' + o.help + '</span>' : '') + '</div>';
 }
 function chipEditor(list, title, sub) {
@@ -437,6 +438,10 @@ function renderSettings() {
   else if (S.setTab === 'tujuan') h = chipEditor('tujuanUmum', 'Tujuan Umum Kunjungan', 'Pilihan cepat keperluan agar tamu mengisi lebih singkat.');
   else if (S.setTab === 'kontak') h = '<h3 style="font-size:20px">Kontak &amp; Media Sosial</h3><p class="sub" style="margin:4px 0 18px">Tampil pada bagian bawah (footer) portal publik.</p><div class="fgrid">' + inp('kontak', 'Contact Center') + inp('pengaduan', 'No. Pengaduan') + inp('facebook', 'Tautan Facebook', { ph: 'https://facebook.com/…' }) + inp('instagram', 'Tautan Instagram', { ph: 'https://instagram.com/…' }) + inp('youtube', 'Tautan YouTube', { ph: 'https://youtube.com/…' }) + '</div>' +
     '<div class="tgl" style="margin-top:12px"><div><b>Notifikasi email ke GTK</b><span class="d">Kirim email ke GTK (jika alamat email diisi) saat ada tamu yang menuju mereka.</span></div><button class="switch" role="switch" aria-checked="' + (S.setDraft.notifEmail === 'Ya') + '" data-act="setsw" aria-label="Notifikasi email"></button></div>';
+  else if (S.setTab === 'layar') h = '<h3 style="font-size:20px">Layar Tunggu (Tayangan Foto Otomatis)</h3><p class="sub" style="margin:4px 0 18px">Di komputer/PC/laptop, seluruh foto Jajaran Organisasi &amp; GTK dan Galeri Kegiatan tampil otomatis layar penuh sebelum layar disentuh, dan tampil lagi saat layar dibiarkan diam. Tidak aktif di ponsel/tablet dan di panel petugas.</p>' +
+    '<div class="tgl"><div><b>Aktifkan layar tunggu</b><span class="d">Tayangan foto otomatis di komputer/PC/laptop.</span></div><button class="switch" role="switch" aria-checked="' + (S.setDraft.layarTunggu !== 'Tidak') + '" data-act="setsw" data-k="layarTunggu" aria-label="Aktifkan layar tunggu"></button></div>' +
+    '<div class="fgrid mt">' + inp('layarTungguAwal', 'Mulai setelah halaman dibuka (detik)', { num: [3, 120], help: 'Jika layar belum disentuh. 3–120.' }) + inp('layarTungguDetik', 'Tayang lagi setelah layar diam (detik)', { num: [10, 900], help: 'Setelah ada yang menyentuh lalu pergi. 10–900.' }) + inp('slideDetik', 'Lama tiap foto (detik)', { num: [3, 30], help: '3–30.' }) + '</div>' +
+    '<div class="row wrap mt2"><button class="btn" data-act="att-preview">' + ic('images') + 'Coba Tayangan Sekarang</button><span class="fhelp">Pratinjau memakai pengaturan yang sedang tersimpan.</span></div>';
   else h = '<h3 style="font-size:20px">Kop Laporan</h3><p class="sub" style="margin:4px 0 18px">Dipakai pada laporan PDF bulanan.</p><div class="fgrid">' + inp('kopBaris1', 'Baris 1 (instansi induk)', { full: 1 }) + inp('kopBaris2', 'Baris 2 (dinas)', { full: 1 }) + inp('kopBaris3', 'Baris 3 (nama sekolah)', { full: 1 }) + '</div>' +
     '<div class="kop-prev mt2"><div class="l1">' + esc(S.setDraft.kopBaris1) + '</div><div class="l2">' + esc(S.setDraft.kopBaris2) + '</div><div class="l3">' + esc(S.setDraft.kopBaris3) + '</div><div class="l4">' + esc(S.setDraft.alamat || 'Alamat sekolah') + (S.setDraft.npsn ? ' · NPSN ' + esc(S.setDraft.npsn) : '') + '</div></div>';
   box.innerHTML = h + '<div class="modal-f" style="margin-top:26px"><button class="btn" data-act="set-reset">Batalkan Perubahan</button><button class="btn btn-pri" data-act="set-save">Simpan Pengaturan</button></div>';
@@ -467,7 +472,7 @@ async function poll() {
     if (r && r.success === false && r.code === 'SESSION') { forceLogout(r.message); return false; }
     if (r && r.success && r.data.changed) {
       const p = await api('apiPanel', S.token);
-      if (p && p.success) { loadPanel(p.data); updateBell(); if ($('#mh').hidden) renderCurrent(); return true; }
+      if (p && p.success && !S.pending) { loadPanel(p.data); updateBell(); if ($('#mh').hidden) renderCurrent(); return true; }   // jangan menimpa perubahan yang sedang disimpan
     }
   } catch (e) { /* diam: coba lagi di putaran berikutnya */ }
   finally { S.polling = false; }

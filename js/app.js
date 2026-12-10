@@ -1,26 +1,5 @@
 'use strict';
 
-// ═════════════ KUPU-KUPU PENGIKUT MOUSE (hanya PC dengan mouse) ═════════════
-function initButterfly() {
-  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const b = $('#bfly');
-  let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, ang = 0, run = false;
-  function loop() {
-    x += (tx - x) * 0.11; y += (ty - y) * 0.11;
-    const dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy);
-    if (d > 3) ang = Math.atan2(dy, dx) * 180 / Math.PI + 90;
-    b.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + ang.toFixed(0) + 'deg)';
-    if (d > 0.4) requestAnimationFrame(loop); else run = false;
-  }
-  document.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
-    tx = e.clientX + 20; ty = e.clientY + 16;
-    if (!b.classList.contains('on')) { x = tx; y = ty; b.classList.add('on'); }
-    if (!run) { run = true; requestAnimationFrame(loop); }
-  }, { passive: true });
-  document.documentElement.addEventListener('mouseleave', () => b.classList.remove('on'));
-}
-
 // ═════════════ EVENT DELEGATION ═════════════
 document.addEventListener('click', ev => {
   // tutup dropdown tujuan bila klik di luar
@@ -51,6 +30,9 @@ document.addEventListener('click', ev => {
     case 'again': resetForm(); $('#f_nama').focus(); break;
     case 'status-back': renderStatus({ s: 'idle' }); break;
     // galeri
+    case 'bfly-toggle': bflyToggle(); break;
+    case 'att-book': attractBook(); break;
+    case 'att-preview': atStart(true); break;
     case 'boot-retry': S.bootError = ''; renderDirectory(); loadBoot(); break;
     case 'orggrp': S.orgGrp = d.v; renderDirectory(); break;
     case 'gtk-chip': $('#g_kel').value = d.v; renderGtk(); break;
@@ -86,7 +68,7 @@ document.addEventListener('click', ev => {
     // pengaturan
     case 'chip-add': { const i = $('#chipIn'), v = i.value.trim(); if (!v) break; const l = S.setDraft[d.list] = S.setDraft[d.list] || []; if (l.indexOf(v) < 0) l.push(v); renderSettings(); $('#chipIn').focus(); break; }
     case 'chip-del': S.setDraft[d.list].splice(+d.i, 1); renderSettings(); break;
-    case 'setsw': S.setDraft.notifEmail = S.setDraft.notifEmail === 'Ya' ? 'Tidak' : 'Ya'; renderSettings(); break;
+    case 'setsw': { const k = d.k || 'notifEmail', cur = k === 'layarTunggu' ? S.setDraft[k] !== 'Tidak' : S.setDraft[k] === 'Ya'; S.setDraft[k] = cur ? 'Tidak' : 'Ya'; renderSettings(); break; }
     case 'set-save': saveSettings(); break;
     case 'set-reset': S.setDraft = null; renderSettings(); break;
   }
@@ -165,7 +147,7 @@ function init() {
   if (cached && cached.personel) { S.boot = cached; applyBoot(cached); S.bootLoaded = true; }
   renderBrand(); renderDirectory(); renderGaleriPublic();
   setDefaultDateTime(); restoreDraft(); renderKategori(); tujuanLabel(); renderStatus({ s: 'idle' });
-  initButterfly();
+  initButterfly(); attractInit();
   // 2) Rute awal dari URL (#organisasi, #p/dashboard …)
   const first = viewFromHash();
   if (S.token && S.user) resume(first);

@@ -41,9 +41,15 @@ function api(fn) {
   const args = Array.prototype.slice.call(arguments, 1);
   return withRetry(() => API.post(fn, args), READ_ACTIONS.indexOf(fn) >= 0 ? 2 : 0);
 }
+/** Panggilan terautentikasi. Menghitung penulisan yang masih berjalan (S.pending) agar penyegaran
+ *  data dari server tidak menimpa perubahan optimistic yang belum selesai disimpan. */
 async function call(fn) {
-  const r = await api.apply(null, arguments);
-  if (r && r.success === false && r.code === 'SESSION') forceLogout(r.message);
-  return r;
+  const write = READ_ACTIONS.indexOf(fn) < 0;
+  if (write) S.pending = (S.pending || 0) + 1;
+  try {
+    const r = await api.apply(null, arguments);
+    if (r && r.success === false && r.code === 'SESSION') forceLogout(r.message);
+    return r;
+  } finally { if (write) S.pending--; }
 }
 const netMsg = e => (e && e.message && !/NetworkError|Failed to fetch|Load failed/i.test(e.message)) ? e.message : 'Koneksi bermasalah. Periksa internet Anda.';

@@ -8,7 +8,7 @@ buku-tamu-sdn047/          ← folder ini = root repository (git init di sini)
 ├── sw.js
 ├── .nojekyll
 ├── css/style.css
-└── js/ config.js · api.js · core.js · public.js · auth.js · panel.js · app.js
+└── js/ config.js · api.js · core.js · public.js · auth.js · panel.js · butterfly.js · attract.js · app.js
 ```
 
 1. Isi `GAS_URL` di `js/config.js` dengan URL Web App (`…/exec`).
